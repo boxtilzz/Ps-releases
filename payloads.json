@@ -9,7 +9,7 @@
       "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/ps5_usb_iso_manager.elf",
       "version": "v0.2.12",
       "last_update": "2026-12-11",
-      "checksum": "b74caff3c7ac01cf2d46606b86dfb48fe04f398648ecac7a7b6f6eb41930d4d0",
+      "checksum": "6c994e3424558f139671e75d552d3bf9a4e0973a63be21ca1789e21457bd382c",
       "icon_key": "ps5-usb-iso-manager",
       "description": "Flash Linux ISOs to USB, make PUP recovery sticks, fully reset/restore USB media. Web UI opens automatically.",
       "category": "Utilities",
