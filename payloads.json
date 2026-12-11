@@ -1,0 +1,71 @@
+{
+  "name": "PS5 Homebrew (custom)",
+  "icons_url": "icons.json",
+  "payloads": [
+    {
+      "id": "ps5-usb-iso-manager",
+      "name": "PS5 USB ISO Manager",
+      "filename": "ps5_usb_iso_manager.elf",
+      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/ps5_usb_iso_manager.elf",
+      "version": "v0.2.12",
+      "last_update": "2026-12-11",
+      "checksum": "b74caff3c7ac01cf2d46606b86dfb48fe04f398648ecac7a7b6f6eb41930d4d0",
+      "icon_key": "ps5-usb-iso-manager",
+      "description": "Flash Linux ISOs to USB, make PUP recovery sticks, fully reset/restore USB media. Web UI opens automatically.",
+      "category": "Utilities",
+      "author": "boxtilzz"
+    },
+    {
+      "id": "ps5-torrent-manager",
+      "name": "PS5 Torrent Manager",
+      "filename": "ps5_torrent_manager.elf",
+      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/ps5_torrent_manager.elf",
+      "version": "v0.1.0",
+      "last_update": "2026-12-11",
+      "checksum": "6b7f5efddc91ec1d23cc4f486c85a4352962aa849e98319030b359eecd41c0a8",
+      "icon_key": "ps5-torrent-manager",
+      "description": "Controller-first torrent client (rtorrent libtorrent engine) with ruTorrent-style web UI.",
+      "category": "Networking & Servers",
+      "author": "boxtilzz"
+    },
+    {
+      "id": "apphost",
+      "name": "PS5 AppHost",
+      "filename": "AppHost.elf",
+      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/AppHost.elf",
+      "version": "v0.1.0",
+      "last_update": "2026-12-11",
+      "checksum": "c8e999dfe9c8b5da47c3d34d737bdded5f31135d8323de8e097342a4af5443b5",
+      "icon_key": "apphost",
+      "description": "Headless homelab supervisor: pair a phone/PC, deploy payloads, supervise tasks with auto-recovery.",
+      "category": "Networking & Servers",
+      "author": "boxtilzz"
+    },
+    {
+      "id": "jsbox",
+      "name": "JsBox",
+      "filename": "JsBox.elf",
+      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/JsBox.elf",
+      "version": "v0.1.0",
+      "last_update": "2026-12-11",
+      "checksum": "603f0e7837b13dc03393cf3f5689b3cb6ea54739639dc6ec34df863ad374ea29",
+      "icon_key": "jsbox",
+      "description": "QuickJS runtime with a Node-style API subset (http/https/net/fs/dns/streams) for PS5 payload apps.",
+      "category": "Development",
+      "author": "boxtilzz"
+    },
+    {
+      "id": "linuxpilot",
+      "name": "LinuxPilot",
+      "filename": "LinuxPilot.elf",
+      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/LinuxPilot.elf",
+      "version": "v0.1.0",
+      "last_update": "2026-12-11",
+      "checksum": "9872763b796a0114ba04754b253627a6d8d0b9f22016d3c5547bd081d1c2bed2",
+      "icon_key": "linuxpilot",
+      "description": "Embedded riscv64 Linux guest (TinyEMU) managed over HTTP: console, structured exec, 9p shared folder.",
+      "category": "Utilities",
+      "author": "boxtilzz"
+    }
+  ]
+}
