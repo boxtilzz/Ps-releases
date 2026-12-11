@@ -9,23 +9,10 @@
       "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/ps5_usb_iso_manager.elf",
       "version": "v0.2.12",
       "last_update": "2026-12-11",
-      "checksum": "04f4a3cea64f1998ae7884d2c4d776590c1b0d08fc1b67851c849281d47daa7c",
+      "checksum": "806065a8b113f87ebbf32e287095aab82927d46e14dfd688426c1dcc25e40080",
       "icon_key": "ps5-usb-iso-manager",
       "description": "Flash Linux ISOs to USB, make PUP recovery sticks, fully reset/restore USB media. Web UI opens automatically.",
       "category": "Utilities",
-      "author": "boxtilzz"
-    },
-    {
-      "id": "ps5-torrent-manager",
-      "name": "PS5 Torrent Manager",
-      "filename": "ps5_torrent_manager.elf",
-      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/ps5_torrent_manager.elf",
-      "version": "v0.1.0",
-      "last_update": "2026-12-11",
-      "checksum": "1babea8b4b95058e79d7b2ab614bc46be4f6191098f769d0cdaa08b70a865eed",
-      "icon_key": "ps5-torrent-manager",
-      "description": "Controller-first torrent client (rtorrent libtorrent engine) with ruTorrent-style web UI.",
-      "category": "Networking & Servers",
       "author": "boxtilzz"
     },
     {
@@ -66,6 +53,20 @@
       "description": "Embedded riscv64 Linux guest (TinyEMU) managed over HTTP: console, structured exec, 9p shared folder.",
       "category": "Utilities",
       "author": "boxtilzz"
+    },
+    {
+      "id": "zftpd",
+      "name": "zftpd (FTP/HTTP + Torrent)",
+      "filename": "zftpd.elf",
+      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/zftpd.elf",
+      "version": "v1.7.1.1",
+      "last_update": "2026-12-11",
+      "checksum": "9dd6607e46930506074bc9522cf294a280ac60c2c3bf10a0cd808ddc005be0ca",
+      "icon_key": "zftpd",
+      "description": "Zero-copy FTP/HTTP server (gigabit) with magnet torrent downloads (libtorrent-rasterbar), download queue with resume, home-screen tile. Homelab fork of seregonwar/zftpd: DHT bootstrap + tile registration.",
+      "category": "Networking & Servers",
+      "author": "seregonwar + homelab fork",
+      "source": "https://github.com/seregonwar/zftpd"
     }
   ]
 }
