@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab Dashboard</title>
+<meta name="description" content="Homelab control dashboard: hosts, services, jobs, apps, PS5 homebrew, firewall, kernels, free tiers, audit and workflows.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to dashboard content</a>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>Homelab</h1>
+      <p>Control dashboard</p>
+    </div>
+
+    <nav class="nav" aria-label="Dashboard views">
+      <button type="button" class="nav-btn" data-view="overview" aria-current="page">Overview</button>
+      <button type="button" class="nav-btn" data-view="apps">Apps</button>
+      <button type="button" class="nav-btn" data-view="agents">Agents &amp; Jobs</button>
+      <button type="button" class="nav-btn" data-view="homebrew">Homebrew</button>
+      <button type="button" class="nav-btn" data-view="firewall">Firewall</button>
+      <button type="button" class="nav-btn" data-view="kernels">Kernels &amp; ISOs</button>
+      <button type="button" class="nav-btn" data-view="freetiers">Free tiers</button>
+      <button type="button" class="nav-btn" data-view="audit">Audit &amp; Workflows</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="conn" id="connStatus" role="status">Connecting…</span>
+      <span id="profileInfo">Profile and uptime appear after the control API responds.</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="tokenBtn">Update access token</button>
+    </div>
+  </aside>
+
+  <div class="main" id="main">
+    <header class="topbar">
+      <div>
+        <h1 id="viewTitle">Overview</h1>
+        <p class="subtitle" id="viewSubtitle">Hosts, incidents, metrics and recent jobs.</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="updated" id="lastUpdated">Not updated yet</span>
+        <button type="button" class="btn" id="refreshBtn">Refresh status</button>
+      </div>
+    </header>
+
+    <p class="banner-demo" id="demoBanner" role="status" hidden>
+      <span id="demoBannerText">demo data — control API unreachable</span><span class="banner-note">Showing sample data with the same shapes as the real API. Polling continues and this banner clears as soon as the API responds.</span>
+    </p>
+
+    <div class="error-box" id="apiError" role="alert" hidden>
+      <p id="apiErrorText"></p>
+    </div>
+
+    <div class="notice" id="notice" aria-live="polite" hidden>
+      <p id="noticeText"></p>
+      <button type="button" class="btn btn-ghost btn-sm" id="noticeClose" aria-label="Dismiss notification">Dismiss</button>
+    </div>
+
+    <main>
+      <!-- ============ 1. Overview ============ -->
+      <section class="view" id="panel-overview" data-view-panel="overview" aria-labelledby="overviewHeading">
+        <div class="view-head">
+          <h2 id="overviewHeading">Overview</h2>
+          <p>Every host the control API reports, its services, open incidents and live metric history.</p>
+        </div>
+
+        <div class="grid stats-grid" aria-label="Summary counts">
+          <div class="card">
+            <div class="stat-value" id="statHosts">—</div>
+            <div class="stat-label">Hosts reporting</div>
+            <div class="stat-sub" id="statHostsSub">Waiting for status…</div>
+          </div>
+          <div class="card">
+            <div class="stat-value" id="statServices">—</div>
+            <div class="stat-label">Services up</div>
+            <div class="stat-sub" id="statServicesSub">Waiting for status…</div>
+          </div>
+          <div class="card">
+            <div class="stat-value" id="statIncidents">—</div>
+            <div class="stat-label">Open incidents</div>
+            <div class="stat-sub" id="statIncidentsSub">Waiting for status…</div>
+          </div>
+          <div class="card">
+            <div class="stat-value" id="statJobs">—</div>
+            <div class="stat-label">Jobs running</div>
+            <div class="stat-sub" id="statJobsSub">Waiting for status…</div>
+          </div>
+        </div>
+
+        <div class="grid cards-grid" id="hostsGrid" aria-label="Hosts and their services">
+          <p class="empty">Loading hosts…</p>
+        </div>
+
+        <div class="grid two-col" style="margin-top:14px;">
+          <div class="card" aria-labelledby="incidentsHeading">
+            <h3 id="incidentsHeading">Open incidents</h3>
+            <ul class="list" id="incidentsList">
+              <li><span class="dim">Loading incidents…</span></li>
+            </ul>
+          </div>
+          <div aria-labelledby="metricsHeading">
+            <div class="card">
+              <h3 id="metricsHeading">Metrics</h3>
+              <p class="card-sub">Latest value first; sparkline shows the reported series.</p>
+              <div class="grid" id="metricsGrid">
+                <p class="empty">Loading metrics…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;" aria-labelledby="recentJobsHeading">
+          <h3 id="recentJobsHeading">Recent jobs</h3>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Most recent homelab jobs</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Job</th>
+                  <th scope="col">Module</th>
+                  <th scope="col">State</th>
+                  <th scope="col">Started</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentJobsBody">
+                <tr><td colspan="5"><span class="dim">Loading jobs…</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. Apps ============ -->
+      <section class="view" id="panel-apps" data-view-panel="apps" aria-labelledby="appsHeading" hidden>
+        <div class="view-head">
+          <h2 id="appsHeading">Apps</h2>
+          <p>Applications deployed through the labctl / agent plane. Deploying posts an <span class="kbd">agent</span> job with the form parameters; the job log below shows exactly what ran.</p>
+        </div>
+
+        <div class="card" aria-labelledby="appsTableHeading">
+          <h3 id="appsTableHeading">Deployed apps</h3>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Deployed lab applications</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Public URL</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Image</th>
+                  <th scope="col">Updated</th>
+                </tr>
+              </thead>
+              <tbody id="appsBody">
+                <tr><td colspan="5"><span class="dim">Loading apps…</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;" aria-labelledby="deployHeading">
+          <h3 id="deployHeading">Deploy an app</h3>
+          <p class="card-sub">Submits job module <span class="kbd">agent</span> with these parameters. In API v1 the server may ignore params — the job log is the source of truth for what happened.</p>
+          <form id="deployForm">
+            <div class="form-grid">
+              <label class="field" for="deployName">
+                App name
+                <input type="text" id="deployName" name="name" required autocomplete="off" placeholder="hello">
+              </label>
+              <label class="field" for="deployPort">
+                Port
+                <input type="number" id="deployPort" name="port" required min="1" max="65535" step="1" placeholder="3100">
+              </label>
+              <label class="field" for="deploySubdomain">
+                Subdomain
+                <input type="text" id="deploySubdomain" name="subdomain" required autocomplete="off" placeholder="hello">
+              </label>
+              <label class="field" for="deployImage">
+                Image
+                <input type="text" id="deployImage" name="image" required autocomplete="off" placeholder="lab-hello:latest">
+              </label>
+              <button type="submit" class="btn btn-primary" id="deployBtn">Deploy app</button>
+            </div>
+          </form>
+          <p class="result-text" id="deployResult" aria-live="polite"></p>
+          <div id="deployLogWrap" style="margin-top:12px;" hidden>
+            <h3 style="margin-bottom:8px;">Deploy job log</h3>
+            <pre class="log" id="deployLog" aria-label="Deploy job log output">Waiting for job output…</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. Agents & Jobs ============ -->
+      <section class="view" id="panel-agents" data-view-panel="agents" aria-labelledby="agentsHeading" hidden>
+        <div class="view-head">
+          <h2 id="agentsHeading">Agents &amp; Jobs</h2>
+          <p>Sandbox agent-plane providers and every homelab job. Select a job to watch its log live — logs refresh every 2 seconds while the job runs.</p>
+        </div>
+
+        <div class="card" aria-labelledby="providersHeading">
+          <h3 id="providersHeading">Agent providers</h3>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Agent-plane provider health</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Provider</th>
+                  <th scope="col">Health</th>
+                  <th scope="col">Detail</th>
+                </tr>
+              </thead>
+              <tbody id="agentsBody">
+                <tr><td colspan="3"><span class="dim">Loading providers…</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;" aria-labelledby="runJobHeading">
+          <h3 id="runJobHeading">Run a job</h3>
+          <p class="card-sub">Safe modules only here. Kernel and server builds live in <strong>Kernels &amp; ISOs</strong> behind type-to-confirm.</p>
+          <form id="runJobForm">
+            <div class="inline-form">
+              <label class="field" for="runModuleSelect">
+                Module
+                <select id="runModuleSelect" name="module">
+                  <option value="freetiers">freetiers — free-tier wiring checklist</option>
+                  <option value="firewall">firewall — render/check rules</option>
+                  <option value="convex">convex — self-hosted Convex engine</option>
+                  <option value="monitoring">monitoring — Uptime Kuma + heartbeat</option>
+                  <option value="agent">agent — agent-plane service</option>
+                </select>
+              </label>
+              <button type="submit" class="btn btn-primary" id="runJobBtn">Run selected job</button>
+            </div>
+          </form>
+          <p class="result-text" id="runJobResult" aria-live="polite"></p>
+        </div>
+
+        <div class="grid two-col" style="margin-top:14px;">
+          <div class="card" aria-labelledby="jobsHeading">
+            <h3 id="jobsHeading">Jobs</h3>
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">Homelab jobs</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Job</th>
+                    <th scope="col">Module</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Started</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="jobsBody">
+                  <tr><td colspan="5"><span class="dim">Loading jobs…</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" aria-labelledby="jobLogHeading">
+            <h3 id="jobLogHeading">Job log</h3>
+            <p class="card-sub" id="jobLogMeta">No job selected. Choose “View log” on any job.</p>
+            <pre class="log" id="jobLog" aria-label="Selected job log output">Select a job to view its log.</pre>
+            <p class="result-text bad-text" id="jobLogError" aria-live="polite"></p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn" id="refreshLogBtn">Refresh log now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4. Homebrew ============ -->
+      <section class="view" id="panel-homebrew" data-view-panel="homebrew" aria-labelledby="homebrewHeading" hidden>
+        <div class="view-head">
+          <h2 id="homebrewHeading">Homebrew</h2>
+          <p>PS5 payload catalog from the control API. Downloads are verified against the SHA-256 shown on each card by the payload manager.</p>
+        </div>
+        <div class="note-box">
+          <p><strong>Installing on the console:</strong> sideload via elfldr :9021; tile registers on first launch.</p>
+        </div>
+        <div class="grid cards-grid" id="payloadsGrid" aria-label="PS5 homebrew payloads">
+          <p class="empty">Loading payloads…</p>
+        </div>
+      </section>
+
+      <!-- ============ 5. Firewall ============ -->
+      <section class="view" id="panel-firewall" data-view-panel="firewall" aria-labelledby="firewallHeading" hidden>
+        <div class="view-head">
+          <h2 id="firewallHeading">Firewall</h2>
+          <p>Rendered nftables ruleset summary: default-deny, SSH rate-limited, and NBD (PS5 netroot) allowed only from the PS5 addresses listed here.</p>
+        </div>
+
+        <div class="grid cards-grid">
+          <div class="card">
+            <h3>Ruleset loaded</h3>
+            <p id="fwLoaded"><span class="dim">Loading…</span></p>
+            <p class="card-sub">Whether the control server reports the rendered ruleset as loaded.</p>
+          </div>
+          <div class="card">
+            <h3>SSH rate-limited</h3>
+            <p id="fwSsh"><span class="dim">Loading…</span></p>
+            <p class="card-sub">Brute-force protection on the SSH listener.</p>
+          </div>
+          <div class="card">
+            <h3>NBD allowed from (PS5 IPs)</h3>
+            <div id="fwNbd"><span class="dim">Loading…</span></div>
+            <p class="card-sub">Only these PS5 addresses may mount the hosted Workstation image over NBD.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;" aria-labelledby="fwApplyHeading">
+          <h3 id="fwApplyHeading">Apply firewall rules</h3>
+          <p class="card-sub">Runs the <span class="kbd">firewall</span> job. Rules are <strong>loaded</strong> only when the server has HL_FIREWALL_APPLY=1 set; otherwise the job renders and checks the ruleset without loading it.</p>
+          <button type="button" class="btn btn-primary" id="applyFirewallBtn">Apply firewall rules</button>
+          <p class="result-text" id="firewallResult" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ============ 6. Kernels & ISOs ============ -->
+      <section class="view" id="panel-kernels" data-view-panel="kernels" aria-labelledby="kernelsHeading" hidden>
+        <div class="view-head">
+          <h2 id="kernelsHeading">Kernels &amp; ISOs</h2>
+          <p>Built artifacts reported by the control API. Builds are long-running jobs — kernel and server jobs require typing the confirmation phrase before anything is submitted.</p>
+        </div>
+
+        <div class="card" aria-labelledby="kernelsTableHeading">
+          <h3 id="kernelsTableHeading">Artifacts</h3>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Kernel and installer artifacts</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">SHA-256</th>
+                  <th scope="col">Built</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="kernelsBody">
+                <tr><td colspan="6"><span class="dim">Loading artifacts…</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="result-text" id="kernelsResult" aria-live="polite"></p>
+        </div>
+
+        <div class="card" style="margin-top:14px;" aria-labelledby="serverRebuildHeading">
+          <h3 id="serverRebuildHeading">Server rebuild (destructive)</h3>
+          <div class="note-box danger" style="margin-bottom:12px;">
+            <p>Rebuilds the RAID0 server install. The two HDDs forming the array are erased and reinstalled. This dashboard cannot undo it — make sure backups to NVMe and offsite storage are current first.</p>
+          </div>
+          <button type="button" class="btn btn-danger" id="buildServerBtn">Rebuild server (RAID0)</button>
+          <p class="result-text" id="serverResult" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ============ 7. Free tiers ============ -->
+      <section class="view" id="panel-freetiers" data-view-panel="freetiers" aria-labelledby="freetiersHeading" hidden>
+        <div class="view-head">
+          <h2 id="freetiersHeading">Free tiers</h2>
+          <p>Configuration checklist only — this dashboard never asks for, stores, or displays secret values. Tokens live on the server in <span class="kbd">/opt/homelab/homelab.env</span> (mode 0600), filled in there directly.</p>
+        </div>
+        <div class="grid cards-grid" id="freetiersGrid" aria-label="Free tier configuration checklist">
+          <p class="empty">Loading free-tier status…</p>
+        </div>
+      </section>
+
+      <!-- ============ 8. Audit & Workflows ============ -->
+      <section class="view" id="panel-audit" data-view-panel="audit" aria-labelledby="auditHeading" hidden>
+        <div class="view-head">
+          <h2 id="auditHeading">Audit &amp; Workflows</h2>
+          <p>Who or what changed the lab, and the scheduled workflows that keep it alive. Sections the API does not report say so plainly instead of guessing.</p>
+        </div>
+
+        <div class="grid two-col">
+          <div class="card" aria-labelledby="auditListHeading">
+            <h3 id="auditListHeading">Audit log</h3>
+            <ul class="list" id="auditList">
+              <li><span class="dim">Loading audit entries…</span></li>
+            </ul>
+          </div>
+          <div class="card" aria-labelledby="workflowsHeading">
+            <h3 id="workflowsHeading">Workflows</h3>
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">Scheduled workflows</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Workflow</th>
+                    <th scope="col">Schedule</th>
+                    <th scope="col">Enabled</th>
+                    <th scope="col">Last run</th>
+                    <th scope="col">Last status</th>
+                  </tr>
+                </thead>
+                <tbody id="workflowsBody">
+                  <tr><td colspan="5"><span class="dim">Loading workflows…</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-foot">
+      Status refreshes every 10 seconds. Job logs refresh every 2 seconds while a job is selected and running.
+      Served same-origin with the control API — no external assets are loaded.
+    </footer>
+  </div>
+</div>
+
+<!-- ============ Access token modal ============ -->
+<div class="modal-backdrop" id="tokenModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tokenTitle">
+    <h2 id="tokenTitle">Access token required</h2>
+    <p class="modal-sub">The control API answered 401 Unauthorized. Paste the homelab access token — it is stored only in this browser on this device and sent as a Bearer token to the local API. It is never shipped in the dashboard code.</p>
+    <form id="tokenForm">
+      <label class="field" for="tokenInput">
+        Access token
+        <input type="password" id="tokenInput" name="token" autocomplete="current-password" placeholder="Paste token">
+        <span class="hint">Leave this modal closed (Cancel) to keep browsing the demo data shown behind it.</span>
+      </label>
+      <p class="modal-error" id="tokenError" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="tokenCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="tokenSaveBtn">Save token and reconnect</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ Run job / type-to-confirm modal ============ -->
+<div class="modal-backdrop" id="runModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="runTitle">
+    <h2 id="runTitle">Run job</h2>
+    <div id="runBody"></div>
+    <div id="runTypeWrap" hidden>
+      <label class="field" for="runTypeInput">
+        <span id="runTypeLabel">Type the confirmation phrase to continue</span>
+        <input type="text" id="runTypeInput" name="confirmPhrase" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <span class="hint" id="runTypeHint"></span>
+      </label>
+    </div>
+    <p class="modal-error" id="runError" aria-live="polite"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="runCancel">Cancel</button>
+      <button type="button" class="btn" id="runContinue">Continue</button>
+      <button type="button" class="btn btn-danger" id="runConfirmBtn" disabled>Run job</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
