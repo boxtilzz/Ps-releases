@@ -93,6 +93,19 @@
    "description": "CommonMark rendering payload (cmark 0.31.2) \u2014 Markdown to HTML over loopback HTTP.",
    "category": "Development",
    "author": "boxtilzz"
+  },
+  {
+   "id": "linkopener",
+   "name": "PS5 Link Opener",
+   "filename": "LinkOpener.elf",
+   "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/LinkOpener.elf",
+   "version": "v0.1.0",
+   "last_update": "2026-12-13",
+   "checksum": "18dfa8e35093caa97b66247bdc71fa08e299ef1046bce8d717449629e3a3dde7",
+   "icon_key": "linkopener",
+   "description": "Opens loopback payload UIs in the console browser (zftpd, ISO Manager, AppHost) \u2014 pad-selectable link list, every attempt logged.",
+   "category": "Utilities",
+   "author": "boxtilzz"
   }
  ]
 }
