@@ -1,72 +1,72 @@
 {
-  "name": "PS5 Homebrew (custom)",
-  "icons_url": "icons.json",
-  "payloads": [
-    {
-      "id": "ps5-usb-iso-manager",
-      "name": "PS5 USB ISO Manager",
-      "filename": "ps5_usb_iso_manager.elf",
-      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/ps5_usb_iso_manager.elf",
-      "version": "v0.2.12",
-      "last_update": "2026-12-12",
-      "checksum": "8199138e5209040239370010bee0877b4201f0fdd494070cbe1b7a05a1292864",
-      "icon_key": "ps5-usb-iso-manager",
-      "description": "Flash Linux ISOs to USB, make PUP recovery sticks, fully reset/restore USB media. Web UI opens automatically.",
-      "category": "Utilities",
-      "author": "boxtilzz"
-    },
-    {
-      "id": "apphost",
-      "name": "PS5 AppHost",
-      "filename": "AppHost.elf",
-      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/AppHost.elf",
-      "version": "v0.1.0",
-      "last_update": "2026-12-12",
-      "checksum": "c3662f643e9e6f15d2f5f7c5ae7009fff63b2b8593a03773d24f2515d14f9e09",
-      "icon_key": "apphost",
-      "description": "Headless homelab supervisor: pair a phone/PC, deploy payloads, supervise tasks with auto-recovery.",
-      "category": "Networking & Servers",
-      "author": "boxtilzz"
-    },
-    {
-      "id": "jsbox",
-      "name": "JsBox",
-      "filename": "JsBox.elf",
-      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/JsBox.elf",
-      "version": "v0.1.0",
-      "last_update": "2026-12-12",
-      "checksum": "43263e845e28afd7b9ae289fb30615112fbb3b5bdee7c77eef8e1faa47ee2738",
-      "icon_key": "jsbox",
-      "description": "QuickJS runtime with a Node-style API subset (http/https/net/fs/dns/streams) for PS5 payload apps.",
-      "category": "Development",
-      "author": "boxtilzz"
-    },
-    {
-      "id": "linuxpilot",
-      "name": "LinuxPilot",
-      "filename": "LinuxPilot.elf",
-      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/LinuxPilot.elf",
-      "version": "v0.1.0",
-      "last_update": "2026-12-12",
-      "checksum": "80f16aa8721964b617520fabea5e1fed2b2f6bd984e336a8f4a20e913be5980e",
-      "icon_key": "linuxpilot",
-      "description": "Embedded riscv64 Linux guest (TinyEMU) managed over HTTP: console, structured exec, 9p shared folder.",
-      "category": "Utilities",
-      "author": "boxtilzz"
-    },
-    {
-      "id": "zftpd",
-      "name": "zftpd (FTP/HTTP + Torrent)",
-      "filename": "zftpd.elf",
-      "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/zftpd.elf",
-      "version": "v1.7.1.1",
-      "last_update": "2026-12-12",
-      "checksum": "9dd6607e46930506074bc9522cf294a280ac60c2c3bf10a0cd808ddc005be0ca",
-      "icon_key": "zftpd",
-      "description": "Zero-copy FTP/HTTP server (gigabit) with magnet torrent downloads (libtorrent-rasterbar), download queue with resume, home-screen tile. Homelab fork of seregonwar/zftpd: DHT bootstrap + tile registration.",
-      "category": "Networking & Servers",
-      "author": "seregonwar + homelab fork",
-      "source": "https://github.com/seregonwar/zftpd"
-    }
-  ]
+ "name": "PS5 Homebrew (custom)",
+ "icons_url": "icons.json",
+ "payloads": [
+  {
+   "id": "ps5-usb-iso-manager",
+   "name": "PS5 USB ISO Manager",
+   "filename": "ps5_usb_iso_manager.elf",
+   "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/ps5_usb_iso_manager.elf",
+   "version": "v0.2.13",
+   "last_update": "2026-12-13",
+   "checksum": "7a4c33dceb2c3c5e528d987928dcdbef48c3a4ff3951acce00d7781669707414",
+   "icon_key": "ps5-usb-iso-manager",
+   "description": "Flash Linux ISOs to USB, make PUP recovery sticks, fully reset/restore USB media. Web UI opens automatically.",
+   "category": "Utilities",
+   "author": "boxtilzz"
+  },
+  {
+   "id": "apphost",
+   "name": "PS5 AppHost",
+   "filename": "AppHost.elf",
+   "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/AppHost.elf",
+   "version": "v0.1.0",
+   "last_update": "2026-12-12",
+   "checksum": "c3662f643e9e6f15d2f5f7c5ae7009fff63b2b8593a03773d24f2515d14f9e09",
+   "icon_key": "apphost",
+   "description": "Headless homelab supervisor: pair a phone/PC, deploy payloads, supervise tasks with auto-recovery.",
+   "category": "Networking & Servers",
+   "author": "boxtilzz"
+  },
+  {
+   "id": "jsbox",
+   "name": "JsBox",
+   "filename": "JsBox.elf",
+   "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/JsBox.elf",
+   "version": "v0.1.0",
+   "last_update": "2026-12-12",
+   "checksum": "43263e845e28afd7b9ae289fb30615112fbb3b5bdee7c77eef8e1faa47ee2738",
+   "icon_key": "jsbox",
+   "description": "QuickJS runtime with a Node-style API subset (http/https/net/fs/dns/streams) for PS5 payload apps.",
+   "category": "Development",
+   "author": "boxtilzz"
+  },
+  {
+   "id": "linuxpilot",
+   "name": "LinuxPilot",
+   "filename": "LinuxPilot.elf",
+   "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/LinuxPilot.elf",
+   "version": "v0.1.0",
+   "last_update": "2026-12-12",
+   "checksum": "80f16aa8721964b617520fabea5e1fed2b2f6bd984e336a8f4a20e913be5980e",
+   "icon_key": "linuxpilot",
+   "description": "Embedded riscv64 Linux guest (TinyEMU) managed over HTTP: console, structured exec, 9p shared folder.",
+   "category": "Utilities",
+   "author": "boxtilzz"
+  },
+  {
+   "id": "zftpd",
+   "name": "zftpd (FTP/HTTP + Torrent)",
+   "filename": "zftpd.elf",
+   "url": "https://github.com/boxtilzz/Ps-releases/releases/download/payloads/zftpd.elf",
+   "version": "v1.7.1.1",
+   "last_update": "2026-12-12",
+   "checksum": "9dd6607e46930506074bc9522cf294a280ac60c2c3bf10a0cd808ddc005be0ca",
+   "icon_key": "zftpd",
+   "description": "Zero-copy FTP/HTTP server (gigabit) with magnet torrent downloads (libtorrent-rasterbar), download queue with resume, home-screen tile. Homelab fork of seregonwar/zftpd: DHT bootstrap + tile registration.",
+   "category": "Networking & Servers",
+   "author": "seregonwar + homelab fork",
+   "source": "https://github.com/seregonwar/zftpd"
+  }
+ ]
 }
